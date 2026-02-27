@@ -4,8 +4,8 @@ import { GoogleGenAI, Modality, Type } from "@google/genai";
 export const refineMyanmarText = async (rawText: string): Promise<string> => {
   if (!rawText.trim()) return '';
   
-  // Use process.env.API_KEY directly in the constructor
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  // Use import.meta.env.VITE_API_KEY directly in the constructor
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_API_KEY });
   const response = await ai.models.generateContent({
     model: 'gemini-3-flash-preview',
     contents: `
@@ -38,7 +38,7 @@ export const createLiveSession = (
   }
 ) => {
   // Use process.env.API_KEY directly in the constructor
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_API_KEY });
   
   return ai.live.connect({
     model: 'gemini-2.5-flash-native-audio-preview-12-2025',
